@@ -133,7 +133,11 @@ One-time setup:
   API Token. The cloud job requests a fresh 24-hour token each week and pages
   through the full activity history.
 - **Strava:** optional; new API apps may require a paid subscription. A 403
-  during token setup usually means that.
+  during token setup usually means that. The cloud sync uses each Strava
+  summary's start point and does not download per-activity streams, so it
+  restores the region where an activity starts but not every region its route
+  crosses. Run a local rebuild from a Strava bulk export for full corridor
+  coverage.
 - **Garmin wins:** if an outing appears in both Strava and Garmin (same local
   date, activity filter, and distance within 12% / 0.5 mi), the Strava copy is
   dropped. Blog posts are still de-duplicated against the winner.
