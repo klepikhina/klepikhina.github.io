@@ -1,7 +1,7 @@
 {
  "metadata": {
   "generated_by": "scripts/build_atlas.py",
-  "generated_at": "2026-11-30T19:46:07Z",
+  "generated_at": "2026-12-07T00:49:58Z",
   "source": "data/regions.geojson and data/featured_routes.geojson"
  },
  "regions": [
@@ -16,17 +16,27 @@
     "arizona",
     "california",
     "colorado",
+    "iowa",
     "idaho",
+    "kentucky",
+    "michigan",
+    "missouri",
+    "montana",
     "north-carolina",
     "new-mexico",
     "nevada",
+    "ohio",
     "oregon",
+    "pennsylvania",
+    "texas",
     "utah",
+    "vermont",
     "washington",
+    "wisconsin",
     "wyoming"
    ],
    "primary_region_id": "arizona",
-   "activity_count": 1483,
+   "activity_count": 4210,
    "featured_story_count": 63,
    "is_aggregate": true
   },
@@ -39,10 +49,12 @@
    "nav_group": "Canada",
    "region_ids": [
     "alberta",
-    "british-columbia"
+    "british-columbia",
+    "ontario",
+    "qu-bec"
    ],
    "primary_region_id": "alberta",
-   "activity_count": 386,
+   "activity_count": 790,
    "featured_story_count": 38,
    "is_aggregate": true
   },
@@ -54,13 +66,18 @@
    "url": "/region/europe/",
    "nav_group": "Europe",
    "region_ids": [
+    "norway",
     "france",
+    "austria",
     "germany",
     "switzerland",
+    "belgium",
+    "netherlands",
+    "italy",
     "iceland"
    ],
-   "primary_region_id": "france",
-   "activity_count": 13,
+   "primary_region_id": "norway",
+   "activity_count": 386,
    "featured_story_count": 2,
    "is_aggregate": true
   },
@@ -76,7 +93,7 @@
     "japan"
    ],
    "primary_region_id": "georgia",
-   "activity_count": 24,
+   "activity_count": 29,
    "featured_story_count": 2,
    "is_aggregate": true
   },
@@ -91,7 +108,7 @@
     "alberta"
    ],
    "primary_region_id": "alberta",
-   "activity_count": 4,
+   "activity_count": 67,
    "featured_story_count": 1,
    "is_aggregate": false
   },
@@ -106,7 +123,7 @@
     "british-columbia"
    ],
    "primary_region_id": "british-columbia",
-   "activity_count": 382,
+   "activity_count": 717,
    "featured_story_count": 37,
    "is_aggregate": false
   },
@@ -121,7 +138,7 @@
     "california"
    ],
    "primary_region_id": "california",
-   "activity_count": 70,
+   "activity_count": 201,
    "featured_story_count": 17,
    "is_aggregate": false
   },
@@ -136,7 +153,7 @@
     "colorado"
    ],
    "primary_region_id": "colorado",
-   "activity_count": 1193,
+   "activity_count": 3117,
    "featured_story_count": 35,
    "is_aggregate": false
   },
@@ -151,7 +168,7 @@
     "idaho"
    ],
    "primary_region_id": "idaho",
-   "activity_count": 3,
+   "activity_count": 33,
    "featured_story_count": 1,
    "is_aggregate": false
   },
@@ -166,7 +183,7 @@
     "new-mexico"
    ],
    "primary_region_id": "new-mexico",
-   "activity_count": 9,
+   "activity_count": 18,
    "featured_story_count": 1,
    "is_aggregate": false
   },
@@ -181,7 +198,7 @@
     "nevada"
    ],
    "primary_region_id": "nevada",
-   "activity_count": 136,
+   "activity_count": 488,
    "featured_story_count": 3,
    "is_aggregate": false
   },
@@ -211,7 +228,7 @@
     "utah"
    ],
    "primary_region_id": "utah",
-   "activity_count": 22,
+   "activity_count": 199,
    "featured_story_count": 2,
    "is_aggregate": false
   },
@@ -226,7 +243,7 @@
     "washington"
    ],
    "primary_region_id": "washington",
-   "activity_count": 34,
+   "activity_count": 37,
    "featured_story_count": 1,
    "is_aggregate": false
   },
@@ -241,7 +258,7 @@
     "wyoming"
    ],
    "primary_region_id": "wyoming",
-   "activity_count": 5,
+   "activity_count": 12,
    "featured_story_count": 1,
    "is_aggregate": false
   },
@@ -256,7 +273,7 @@
     "switzerland"
    ],
    "primary_region_id": "switzerland",
-   "activity_count": 1,
+   "activity_count": 323,
    "featured_story_count": 1,
    "is_aggregate": false
   },
@@ -271,7 +288,7 @@
     "iceland"
    ],
    "primary_region_id": "iceland",
-   "activity_count": 4,
+   "activity_count": 5,
    "featured_story_count": 1,
    "is_aggregate": false
   },
@@ -301,7 +318,7 @@
     "japan"
    ],
    "primary_region_id": "japan",
-   "activity_count": 1,
+   "activity_count": 6,
    "featured_story_count": 1,
    "is_aggregate": false
   }
@@ -324,7 +341,7 @@
       "california"
      ],
      "primary_region_id": "california",
-     "activity_count": 70,
+     "activity_count": 201,
      "featured_story_count": 17,
      "is_aggregate": false
     },
@@ -339,7 +356,7 @@
       "colorado"
      ],
      "primary_region_id": "colorado",
-     "activity_count": 1193,
+     "activity_count": 3117,
      "featured_story_count": 35,
      "is_aggregate": false
     },
@@ -354,7 +371,7 @@
       "idaho"
      ],
      "primary_region_id": "idaho",
-     "activity_count": 3,
+     "activity_count": 33,
      "featured_story_count": 1,
      "is_aggregate": false
     },
@@ -369,7 +386,7 @@
       "new-mexico"
      ],
      "primary_region_id": "new-mexico",
-     "activity_count": 9,
+     "activity_count": 18,
      "featured_story_count": 1,
      "is_aggregate": false
     },
@@ -384,7 +401,7 @@
       "nevada"
      ],
      "primary_region_id": "nevada",
-     "activity_count": 136,
+     "activity_count": 488,
      "featured_story_count": 3,
      "is_aggregate": false
     },
@@ -414,7 +431,7 @@
       "utah"
      ],
      "primary_region_id": "utah",
-     "activity_count": 22,
+     "activity_count": 199,
      "featured_story_count": 2,
      "is_aggregate": false
     },
@@ -429,7 +446,7 @@
       "washington"
      ],
      "primary_region_id": "washington",
-     "activity_count": 34,
+     "activity_count": 37,
      "featured_story_count": 1,
      "is_aggregate": false
     },
@@ -444,7 +461,7 @@
       "wyoming"
      ],
      "primary_region_id": "wyoming",
-     "activity_count": 5,
+     "activity_count": 12,
      "featured_story_count": 1,
      "is_aggregate": false
     }
@@ -467,7 +484,7 @@
       "alberta"
      ],
      "primary_region_id": "alberta",
-     "activity_count": 4,
+     "activity_count": 67,
      "featured_story_count": 1,
      "is_aggregate": false
     },
@@ -482,7 +499,7 @@
       "british-columbia"
      ],
      "primary_region_id": "british-columbia",
-     "activity_count": 382,
+     "activity_count": 717,
      "featured_story_count": 37,
      "is_aggregate": false
     }
@@ -505,7 +522,7 @@
       "switzerland"
      ],
      "primary_region_id": "switzerland",
-     "activity_count": 1,
+     "activity_count": 323,
      "featured_story_count": 1,
      "is_aggregate": false
     },
@@ -520,7 +537,7 @@
       "iceland"
      ],
      "primary_region_id": "iceland",
-     "activity_count": 4,
+     "activity_count": 5,
      "featured_story_count": 1,
      "is_aggregate": false
     }
@@ -558,7 +575,7 @@
       "japan"
      ],
      "primary_region_id": "japan",
-     "activity_count": 1,
+     "activity_count": 6,
      "featured_story_count": 1,
      "is_aggregate": false
     }

@@ -39,8 +39,10 @@ built so they never enter the repository or the published site.
 > `data/` is copied verbatim into `_site/` by Jekyll. Keep private exports in
 > `private/` at the repo root: it is gitignored and excluded from the build.
 
-- Raw GPX/FIT files are streamed, reduced to distance/gain, and discarded. No
-  track geometry, timestamps, or file names are written.
+- Raw GPX/FIT files are streamed, reduced to distance/gain, and discarded. The
+  private cache keeps only a coarse (~1 km) sample of each track so an activity
+  can be placed in every region it crosses; no full track geometry, timestamps,
+  or file names are written to the published site.
 - Strava and Garmin source CSV values are read in metric (metres) and converted
   once to published imperial fields: `distance_mi` and `elevation_ft` / `vert_ft`.
   The display unit you Pick in Strava never affects the dashboard.
@@ -48,9 +50,14 @@ built so they never enter the repository or the published site.
   names, notes, personal ratings, style, and URLs stay in the private CSV. Only
   public crag coordinates (from `scripts/crag_coords.json`) are committed.
 - `regions.geojson` contains only admin polygons plus aggregate numbers
-  (`activity_count`, per-sport `stats`, `featured_story_count`). Ski stats include
-  only the count and share of tours / alpine / Nordic days, never individual
-  activities.
+  (`activity_count`, per-sport `stats`, `featured_story_count`). An activity
+  counts once in every state/province/country its track enters, so cross-border
+  outings shade each region they touched; per-activity pages still use the start
+  region. Ski stats include only the count and share of tours / alpine / Nordic
+  days, never individual activities.
+- `activity_density.geojson` marks every coarse cell an activity's track crosses
+  (de-duplicated per activity); distance and gain are counted once, at the start
+  cell, so cell totals are not multiplied by track length.
 - Route geometry is written **only** for tracks you explicitly list in a blogged
   GPX manifest, i.e. tracks already published with a trip report. Those lines
   are trimmed 500 m at each end and written without timestamps.
@@ -83,9 +90,15 @@ Mac does not need to be on. Each run:
 2. reads the Mountain Project ticks CSV from an encrypted secret,
 3. rebuilds the atlas from fresh exports in the runner's temporary directory,
 4. rebuilds any missing story thumbnails from the public blog photos,
-5. commits only aggregate `data/*.geojson`, the thumbnail manifest, and
+5. compares the rebuild with the currently published data and refuses to
+   publish if a region disappeared or the activity count fell by more than 10%,
+6. commits only aggregate `data/*.geojson`, the thumbnail manifest, and
    `images/story-thumbs/` directly to `master`, and
-6. lets GitHub Pages rebuild the site.
+7. lets GitHub Pages rebuild the site.
+
+The publish check prevents a run with a missing source (usually Strava
+credentials) from replacing the full map with a Garmin-only subset. Set
+`ATLAS_ALLOW_DATA_LOSS=1` only when a region or activity drop is intentional.
 
 Routine activity updates **do not create a PR**.
 
@@ -97,9 +110,9 @@ One-time setup:
    | --- | --- |
    | `GARMIN_API_KEY` | Garmin Connect Personal API key (required) |
    | `MOUNTAIN_PROJECT_TICKS_B64` | Base64 of `private/mountain-project-ticks.csv` |
-   | `STRAVA_CLIENT_ID` | Optional Strava app client ID |
-   | `STRAVA_CLIENT_SECRET` | Optional Strava app client secret |
-   | `STRAVA_REFRESH_TOKEN` | Optional Strava refresh token |
+   | `STRAVA_CLIENT_ID` | Strava app client ID; required for Strava-only regions |
+   | `STRAVA_CLIENT_SECRET` | Strava app client secret; required for Strava-only regions |
+   | `STRAVA_REFRESH_TOKEN` | Strava refresh token; required for Strava-only regions |
 
    The built-in `GITHUB_TOKEN` pushes the aggregate data to `master`. There is
    no separate private state repo, extra repo token, or local seeding step:
@@ -120,7 +133,11 @@ One-time setup:
   API Token. The cloud job requests a fresh 24-hour token each week and pages
   through the full activity history.
 - **Strava:** optional; new API apps may require a paid subscription. A 403
-  during token setup usually means that.
+  during token setup usually means that. The cloud sync uses each Strava
+  summary's start point and does not download per-activity streams, so it
+  restores the region where an activity starts but not every region its route
+  crosses. Run a local rebuild from a Strava bulk export for full corridor
+  coverage.
 - **Garmin wins:** if an outing appears in both Strava and Garmin (same local
   date, activity filter, and distance within 12% / 0.5 mi), the Strava copy is
   dropped. Blog posts are still de-duplicated against the winner.
