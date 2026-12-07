@@ -2,11 +2,11 @@
  "type": "FeatureCollection",
  "metadata": {
   "generated_by": "scripts/build_atlas.py",
-  "generated_at": "2026-11-27T06:02:47Z",
+  "generated_at": "2026-12-07T00:59:04Z",
   "watershed_source": "HydroBASINS global level 8 (v1c)",
   "region_basis": "Natural Earth admin-1 states/provinces (US/Canada) and admin-0 countries",
   "crs": "EPSG:4326",
-  "privacy": "Aggregate statistics only. No raw GPS tracks, timestamps, or activity files are stored here. total_vert_ft and total_distance_mi sum only activities where that value was known; see vert_coverage and distance_coverage."
+  "privacy": "Aggregate statistics only. No raw GPS tracks, timestamps, or activity files are stored here. An activity is counted in every region its track enters. total_vert_ft and total_distance_mi sum only activities where that value was known; see vert_coverage and distance_coverage."
  },
  "features": [
   {
@@ -926,21 +926,39 @@
     "region_id": "alberta",
     "region_name": "Alberta",
     "region_kind": "province",
-    "activity_count": 2,
-    "total_vert_ft": 5201,
-    "total_distance_mi": 29.5,
+    "activity_count": 67,
+    "total_vert_ft": 83066,
+    "total_distance_mi": 1085.5,
     "sports": [
+     "bike",
+     "climb",
      "hike",
      "run"
     ],
     "featured_story_count": 1,
-    "vert_coverage": 1.0,
-    "distance_coverage": 1.0,
+    "vert_coverage": 0.97,
+    "distance_coverage": 0.97,
     "departments": {
+     "bike": 60,
+     "climb": 2,
      "hike": 1,
-     "run": 1
+     "run": 4
     },
     "stats": {
+     "bike": {
+      "trips": 60,
+      "vert_ft": 76892,
+      "distance_mi": 1041.5,
+      "vert_coverage": 1.0,
+      "distance_coverage": 1.0
+     },
+     "climb": {
+      "trips": 2,
+      "vert_ft": 0,
+      "distance_mi": 0,
+      "vert_coverage": 0.0,
+      "distance_coverage": 0.0
+     },
      "hike": {
       "trips": 1,
       "vert_ft": 194,
@@ -949,9 +967,9 @@
       "distance_coverage": 1.0
      },
      "run": {
-      "trips": 1,
-      "vert_ft": 5007,
-      "distance_mi": 28.8,
+      "trips": 4,
+      "vert_ft": 5980,
+      "distance_mi": 43.3,
       "vert_coverage": 1.0,
       "distance_coverage": 1.0
      }
@@ -968,18 +986,18 @@
      -115.0003,
      54.3631
     ],
-    "bike_trips": 0,
-    "bike_vert_ft": 0,
-    "bike_distance_mi": 0.0,
-    "climb_trips": 0,
+    "bike_trips": 60,
+    "bike_vert_ft": 76892,
+    "bike_distance_mi": 1041.5,
+    "climb_trips": 2,
     "climb_vert_ft": 0,
     "climb_distance_mi": 0.0,
     "hike_trips": 1,
     "hike_vert_ft": 194,
     "hike_distance_mi": 0.8,
-    "run_trips": 1,
-    "run_vert_ft": 5007,
-    "run_distance_mi": 28.8,
+    "run_trips": 4,
+    "run_vert_ft": 5980,
+    "run_distance_mi": 43.3,
     "ski_trips": 0,
     "ski_vert_ft": 0,
     "ski_distance_mi": 0.0,
@@ -5880,72 +5898,74 @@
     "region_id": "british-columbia",
     "region_name": "British Columbia",
     "region_kind": "province",
-    "activity_count": 338,
-    "total_vert_ft": 427968,
-    "total_distance_mi": 2074.4,
+    "activity_count": 717,
+    "total_vert_ft": 832903,
+    "total_distance_mi": 5933.0,
     "sports": [
      "bike",
      "climb",
      "hike",
      "run",
      "ski",
-     "water"
+     "water",
+     "other"
     ],
     "featured_story_count": 37,
-    "vert_coverage": 0.94,
-    "distance_coverage": 0.94,
+    "vert_coverage": 0.86,
+    "distance_coverage": 0.86,
     "departments": {
-     "bike": 137,
-     "climb": 15,
-     "hike": 75,
-     "run": 61,
-     "ski": 46,
-     "water": 4
+     "bike": 308,
+     "climb": 97,
+     "hike": 90,
+     "run": 163,
+     "ski": 53,
+     "water": 4,
+     "other": 2
     },
     "stats": {
      "bike": {
-      "trips": 137,
-      "vert_ft": 192131,
-      "distance_mi": 1256.3,
+      "trips": 308,
+      "vert_ft": 488368,
+      "distance_mi": 4395.0,
       "vert_coverage": 1.0,
       "distance_coverage": 1.0
      },
      "climb": {
-      "trips": 15,
-      "vert_ft": 600,
+      "trips": 97,
+      "vert_ft": 0,
       "distance_mi": 0,
-      "vert_coverage": 0.07,
+      "vert_coverage": 0.0,
       "distance_coverage": 0.0
      },
      "hike": {
-      "trips": 75,
-      "vert_ft": 83871,
-      "distance_mi": 214.2,
+      "trips": 90,
+      "vert_ft": 101590,
+      "distance_mi": 272.7,
       "vert_coverage": 1.0,
       "distance_coverage": 1.0
      },
      "run": {
-      "trips": 61,
-      "vert_ft": 74714,
-      "distance_mi": 354.8,
+      "trips": 163,
+      "vert_ft": 158300,
+      "distance_mi": 961.6,
       "vert_coverage": 1.0,
       "distance_coverage": 1.0
      },
      "ski": {
-      "trips": 46,
-      "vert_ft": 76594,
-      "distance_mi": 240.2,
-      "vert_coverage": 0.91,
-      "distance_coverage": 0.91,
+      "trips": 53,
+      "vert_ft": 84340,
+      "distance_mi": 289.8,
+      "vert_coverage": 0.92,
+      "distance_coverage": 0.92,
       "styles": {
        "touring": 24,
-       "alpine": 7,
-       "nordic": 15
+       "alpine": 9,
+       "nordic": 20
       },
       "style_pct": {
-       "touring": 52,
-       "alpine": 15,
-       "nordic": 33
+       "touring": 45,
+       "alpine": 17,
+       "nordic": 38
       }
      },
      "water": {
@@ -5954,6 +5974,13 @@
       "distance_mi": 9.0,
       "vert_coverage": 0.75,
       "distance_coverage": 0.75
+     },
+     "other": {
+      "trips": 2,
+      "vert_ft": 247,
+      "distance_mi": 4.8,
+      "vert_coverage": 1.0,
+      "distance_coverage": 1.0
      }
     },
     "top_stories": [
@@ -5978,33 +6005,33 @@
      -125.196,
      54.5095
     ],
-    "bike_trips": 137,
-    "bike_vert_ft": 192131,
-    "bike_distance_mi": 1256.3,
-    "climb_trips": 15,
-    "climb_vert_ft": 600,
+    "bike_trips": 308,
+    "bike_vert_ft": 488368,
+    "bike_distance_mi": 4395.0,
+    "climb_trips": 97,
+    "climb_vert_ft": 0,
     "climb_distance_mi": 0.0,
-    "hike_trips": 75,
-    "hike_vert_ft": 83871,
-    "hike_distance_mi": 214.2,
-    "run_trips": 61,
-    "run_vert_ft": 74714,
-    "run_distance_mi": 354.8,
-    "ski_trips": 46,
-    "ski_vert_ft": 76594,
-    "ski_distance_mi": 240.2,
-    "ski_touring_pct": 52,
+    "hike_trips": 90,
+    "hike_vert_ft": 101590,
+    "hike_distance_mi": 272.7,
+    "run_trips": 163,
+    "run_vert_ft": 158300,
+    "run_distance_mi": 961.6,
+    "ski_trips": 53,
+    "ski_vert_ft": 84340,
+    "ski_distance_mi": 289.8,
+    "ski_touring_pct": 45,
     "ski_touring_count": 24,
-    "ski_alpine_pct": 15,
-    "ski_alpine_count": 7,
-    "ski_nordic_pct": 33,
-    "ski_nordic_count": 15,
+    "ski_alpine_pct": 17,
+    "ski_alpine_count": 9,
+    "ski_nordic_pct": 38,
+    "ski_nordic_count": 20,
     "water_trips": 4,
     "water_vert_ft": 58,
     "water_distance_mi": 9.0,
-    "other_trips": null,
-    "other_vert_ft": null,
-    "other_distance_mi": null
+    "other_trips": 2.0,
+    "other_vert_ft": 247.0,
+    "other_distance_mi": 4.8
    }
   },
   {
@@ -14561,9 +14588,9 @@
     "region_id": "california",
     "region_name": "California",
     "region_kind": "state",
-    "activity_count": 103,
-    "total_vert_ft": 190332,
-    "total_distance_mi": 1056.7,
+    "activity_count": 201,
+    "total_vert_ft": 330698,
+    "total_distance_mi": 2257.7,
     "sports": [
      "bike",
      "climb",
@@ -14573,42 +14600,42 @@
      "water"
     ],
     "featured_story_count": 17,
-    "vert_coverage": 0.91,
-    "distance_coverage": 0.91,
+    "vert_coverage": 0.92,
+    "distance_coverage": 0.92,
     "departments": {
-     "bike": 63,
-     "climb": 6,
-     "hike": 23,
-     "run": 2,
+     "bike": 135,
+     "climb": 13,
+     "hike": 29,
+     "run": 15,
      "ski": 7,
      "water": 2
     },
     "stats": {
      "bike": {
-      "trips": 63,
-      "vert_ft": 114603,
-      "distance_mi": 868.3,
+      "trips": 135,
+      "vert_ft": 241330,
+      "distance_mi": 1987.0,
       "vert_coverage": 1.0,
       "distance_coverage": 1.0
      },
      "climb": {
-      "trips": 6,
+      "trips": 13,
       "vert_ft": 0,
       "distance_mi": 0,
       "vert_coverage": 0.0,
       "distance_coverage": 0.0
      },
      "hike": {
-      "trips": 23,
-      "vert_ft": 25163,
-      "distance_mi": 83.9,
-      "vert_coverage": 0.87,
-      "distance_coverage": 0.87
+      "trips": 29,
+      "vert_ft": 34366,
+      "distance_mi": 117.0,
+      "vert_coverage": 0.9,
+      "distance_coverage": 0.9
      },
      "run": {
-      "trips": 2,
-      "vert_ft": 1837,
-      "distance_mi": 12.0,
+      "trips": 15,
+      "vert_ft": 6273,
+      "distance_mi": 61.0,
       "vert_coverage": 1.0,
       "distance_coverage": 1.0
      },
@@ -14659,18 +14686,18 @@
      -119.9633,
      37.2432
     ],
-    "bike_trips": 63,
-    "bike_vert_ft": 114603,
-    "bike_distance_mi": 868.3,
-    "climb_trips": 6,
+    "bike_trips": 135,
+    "bike_vert_ft": 241330,
+    "bike_distance_mi": 1987.0,
+    "climb_trips": 13,
     "climb_vert_ft": 0,
     "climb_distance_mi": 0.0,
-    "hike_trips": 23,
-    "hike_vert_ft": 25163,
-    "hike_distance_mi": 83.9,
-    "run_trips": 2,
-    "run_vert_ft": 1837,
-    "run_distance_mi": 12.0,
+    "hike_trips": 29,
+    "hike_vert_ft": 34366,
+    "hike_distance_mi": 117.0,
+    "run_trips": 15,
+    "run_vert_ft": 6273,
+    "run_distance_mi": 61.0,
     "ski_trips": 7,
     "ski_vert_ft": 48719,
     "ski_distance_mi": 88.0,
@@ -15041,9 +15068,9 @@
     "region_id": "colorado",
     "region_name": "Colorado",
     "region_kind": "state",
-    "activity_count": 2574,
-    "total_vert_ft": 3599876,
-    "total_distance_mi": 33206.9,
+    "activity_count": 3117,
+    "total_vert_ft": 4244361,
+    "total_distance_mi": 37093.7,
     "sports": [
      "bike",
      "climb",
@@ -15054,74 +15081,74 @@
      "other"
     ],
     "featured_story_count": 35,
-    "vert_coverage": 0.99,
-    "distance_coverage": 0.99,
+    "vert_coverage": 0.95,
+    "distance_coverage": 0.95,
     "departments": {
-     "bike": 1732,
-     "climb": 17,
-     "hike": 198,
-     "run": 486,
-     "ski": 85,
-     "water": 12,
-     "other": 44
+     "bike": 1940,
+     "climb": 161,
+     "hike": 282,
+     "run": 548,
+     "ski": 127,
+     "water": 14,
+     "other": 45
     },
     "stats": {
      "bike": {
-      "trips": 1732,
-      "vert_ft": 2615793,
-      "distance_mi": 28456.1,
+      "trips": 1940,
+      "vert_ft": 3000252,
+      "distance_mi": 31458.3,
       "vert_coverage": 1.0,
       "distance_coverage": 1.0
      },
      "climb": {
-      "trips": 17,
-      "vert_ft": 1415,
-      "distance_mi": 6.5,
-      "vert_coverage": 0.35,
-      "distance_coverage": 0.35
+      "trips": 161,
+      "vert_ft": 1516,
+      "distance_mi": 6.9,
+      "vert_coverage": 0.06,
+      "distance_coverage": 0.06
      },
      "hike": {
-      "trips": 198,
-      "vert_ft": 207507,
-      "distance_mi": 736.5,
-      "vert_coverage": 0.99,
-      "distance_coverage": 0.99
+      "trips": 282,
+      "vert_ft": 260872,
+      "distance_mi": 942.4,
+      "vert_coverage": 1.0,
+      "distance_coverage": 1.0
      },
      "run": {
-      "trips": 486,
-      "vert_ft": 347018,
-      "distance_mi": 2898.0,
+      "trips": 548,
+      "vert_ft": 399446,
+      "distance_mi": 3214.3,
       "vert_coverage": 1.0,
       "distance_coverage": 1.0
      },
      "ski": {
-      "trips": 85,
-      "vert_ft": 398100,
-      "distance_mi": 942.5,
+      "trips": 127,
+      "vert_ft": 551702,
+      "distance_mi": 1294.5,
       "vert_coverage": 0.99,
       "distance_coverage": 0.99,
       "styles": {
-       "touring": 8,
-       "alpine": 46,
-       "nordic": 31
+       "touring": 26,
+       "alpine": 60,
+       "nordic": 41
       },
       "style_pct": {
-       "touring": 9,
-       "alpine": 54,
-       "nordic": 36
+       "touring": 20,
+       "alpine": 47,
+       "nordic": 32
       }
      },
      "water": {
-      "trips": 12,
-      "vert_ft": 1656,
-      "distance_mi": 46.3,
-      "vert_coverage": 0.92,
-      "distance_coverage": 0.92
+      "trips": 14,
+      "vert_ft": 1730,
+      "distance_mi": 53.0,
+      "vert_coverage": 0.93,
+      "distance_coverage": 0.93
      },
      "other": {
-      "trips": 44,
-      "vert_ft": 28387,
-      "distance_mi": 121.0,
+      "trips": 45,
+      "vert_ft": 28843,
+      "distance_mi": 124.3,
       "vert_coverage": 1.0,
       "distance_coverage": 1.0
      }
@@ -15148,33 +15175,33 @@
      -105.5336,
      39.0322
     ],
-    "bike_trips": 1732,
-    "bike_vert_ft": 2615793,
-    "bike_distance_mi": 28456.1,
-    "climb_trips": 17,
-    "climb_vert_ft": 1415,
-    "climb_distance_mi": 6.5,
-    "hike_trips": 198,
-    "hike_vert_ft": 207507,
-    "hike_distance_mi": 736.5,
-    "run_trips": 486,
-    "run_vert_ft": 347018,
-    "run_distance_mi": 2898.0,
-    "ski_trips": 85,
-    "ski_vert_ft": 398100,
-    "ski_distance_mi": 942.5,
-    "ski_touring_pct": 9,
-    "ski_touring_count": 8,
-    "ski_alpine_pct": 54,
-    "ski_alpine_count": 46,
-    "ski_nordic_pct": 36,
-    "ski_nordic_count": 31,
-    "water_trips": 12,
-    "water_vert_ft": 1656,
-    "water_distance_mi": 46.3,
-    "other_trips": 44.0,
-    "other_vert_ft": 28387.0,
-    "other_distance_mi": 121.0
+    "bike_trips": 1940,
+    "bike_vert_ft": 3000252,
+    "bike_distance_mi": 31458.3,
+    "climb_trips": 161,
+    "climb_vert_ft": 1516,
+    "climb_distance_mi": 6.9,
+    "hike_trips": 282,
+    "hike_vert_ft": 260872,
+    "hike_distance_mi": 942.4,
+    "run_trips": 548,
+    "run_vert_ft": 399446,
+    "run_distance_mi": 3214.3,
+    "ski_trips": 127,
+    "ski_vert_ft": 551702,
+    "ski_distance_mi": 1294.5,
+    "ski_touring_pct": 20,
+    "ski_touring_count": 26,
+    "ski_alpine_pct": 47,
+    "ski_alpine_count": 60,
+    "ski_nordic_pct": 32,
+    "ski_nordic_count": 41,
+    "water_trips": 14,
+    "water_vert_ft": 1730,
+    "water_distance_mi": 53.0,
+    "other_trips": 45.0,
+    "other_vert_ft": 28843.0,
+    "other_distance_mi": 124.3
    }
   },
   {
@@ -16759,27 +16786,31 @@
     "region_id": "idaho",
     "region_name": "Idaho",
     "region_kind": "state",
-    "activity_count": 10,
-    "total_vert_ft": 25172,
-    "total_distance_mi": 118.2,
+    "activity_count": 33,
+    "total_vert_ft": 55063,
+    "total_distance_mi": 385.7,
     "sports": [
      "bike",
      "climb",
-     "hike"
+     "hike",
+     "run",
+     "water"
     ],
     "featured_story_count": 1,
-    "vert_coverage": 0.9,
-    "distance_coverage": 0.9,
+    "vert_coverage": 0.97,
+    "distance_coverage": 0.97,
     "departments": {
-     "bike": 8,
+     "bike": 25,
      "climb": 1,
-     "hike": 1
+     "hike": 3,
+     "run": 2,
+     "water": 2
     },
     "stats": {
      "bike": {
-      "trips": 8,
-      "vert_ft": 20887,
-      "distance_mi": 107.7,
+      "trips": 25,
+      "vert_ft": 45656,
+      "distance_mi": 353.8,
       "vert_coverage": 1.0,
       "distance_coverage": 1.0
      },
@@ -16791,9 +16822,23 @@
       "distance_coverage": 0.0
      },
      "hike": {
-      "trips": 1,
-      "vert_ft": 4285,
-      "distance_mi": 10.5,
+      "trips": 3,
+      "vert_ft": 7999,
+      "distance_mi": 20.1,
+      "vert_coverage": 1.0,
+      "distance_coverage": 1.0
+     },
+     "run": {
+      "trips": 2,
+      "vert_ft": 1408,
+      "distance_mi": 8.9,
+      "vert_coverage": 1.0,
+      "distance_coverage": 1.0
+     },
+     "water": {
+      "trips": 2,
+      "vert_ft": 0,
+      "distance_mi": 3.0,
       "vert_coverage": 1.0,
       "distance_coverage": 1.0
      }
@@ -16810,18 +16855,18 @@
      -115.4363,
      45.4924
     ],
-    "bike_trips": 8,
-    "bike_vert_ft": 20887,
-    "bike_distance_mi": 107.7,
+    "bike_trips": 25,
+    "bike_vert_ft": 45656,
+    "bike_distance_mi": 353.8,
     "climb_trips": 1,
     "climb_vert_ft": 0,
     "climb_distance_mi": 0.0,
-    "hike_trips": 1,
-    "hike_vert_ft": 4285,
-    "hike_distance_mi": 10.5,
-    "run_trips": 0,
-    "run_vert_ft": 0,
-    "run_distance_mi": 0.0,
+    "hike_trips": 3,
+    "hike_vert_ft": 7999,
+    "hike_distance_mi": 20.1,
+    "run_trips": 2,
+    "run_vert_ft": 1408,
+    "run_distance_mi": 8.9,
     "ski_trips": 0,
     "ski_vert_ft": 0,
     "ski_distance_mi": 0.0,
@@ -16831,9 +16876,9 @@
     "ski_alpine_count": 0,
     "ski_nordic_pct": 0,
     "ski_nordic_count": 0,
-    "water_trips": 0,
+    "water_trips": 2,
     "water_vert_ft": 0,
-    "water_distance_mi": 0.0,
+    "water_distance_mi": 3.0,
     "other_trips": null,
     "other_vert_ft": null,
     "other_distance_mi": null
@@ -18487,23 +18532,69 @@
     "region_id": "michigan",
     "region_name": "Michigan",
     "region_kind": "state",
-    "activity_count": 3,
-    "total_vert_ft": 5120,
-    "total_distance_mi": 85.3,
+    "activity_count": 64,
+    "total_vert_ft": 209001,
+    "total_distance_mi": 828.2,
     "sports": [
-     "bike"
+     "bike",
+     "hike",
+     "run",
+     "ski",
+     "water"
     ],
     "featured_story_count": 0,
     "vert_coverage": 1.0,
     "distance_coverage": 1.0,
     "departments": {
-     "bike": 3
+     "bike": 36,
+     "hike": 7,
+     "run": 3,
+     "ski": 17,
+     "water": 1
     },
     "stats": {
      "bike": {
+      "trips": 36,
+      "vert_ft": 55517,
+      "distance_mi": 519.2,
+      "vert_coverage": 1.0,
+      "distance_coverage": 1.0
+     },
+     "hike": {
+      "trips": 7,
+      "vert_ft": 6317,
+      "distance_mi": 29.3,
+      "vert_coverage": 1.0,
+      "distance_coverage": 1.0
+     },
+     "run": {
       "trips": 3,
-      "vert_ft": 5120,
-      "distance_mi": 85.3,
+      "vert_ft": 1792,
+      "distance_mi": 13.5,
+      "vert_coverage": 1.0,
+      "distance_coverage": 1.0
+     },
+     "ski": {
+      "trips": 17,
+      "vert_ft": 145375,
+      "distance_mi": 263.7,
+      "vert_coverage": 1.0,
+      "distance_coverage": 1.0,
+      "styles": {
+       "touring": 0,
+       "alpine": 17,
+       "nordic": 0
+      },
+      "style_pct": {
+       "touring": 0,
+       "alpine": 100,
+       "nordic": 0
+      }
+     },
+     "water": {
+      "trips": 1,
+      "vert_ft": 0,
+      "distance_mi": 2.5,
       "vert_coverage": 1.0,
       "distance_coverage": 1.0
      }
@@ -18514,30 +18605,30 @@
      -84.5273,
      44.9785
     ],
-    "bike_trips": 3,
-    "bike_vert_ft": 5120,
-    "bike_distance_mi": 85.3,
+    "bike_trips": 36,
+    "bike_vert_ft": 55517,
+    "bike_distance_mi": 519.2,
     "climb_trips": 0,
     "climb_vert_ft": 0,
     "climb_distance_mi": 0.0,
-    "hike_trips": 0,
-    "hike_vert_ft": 0,
-    "hike_distance_mi": 0.0,
-    "run_trips": 0,
-    "run_vert_ft": 0,
-    "run_distance_mi": 0.0,
-    "ski_trips": 0,
-    "ski_vert_ft": 0,
-    "ski_distance_mi": 0.0,
+    "hike_trips": 7,
+    "hike_vert_ft": 6317,
+    "hike_distance_mi": 29.3,
+    "run_trips": 3,
+    "run_vert_ft": 1792,
+    "run_distance_mi": 13.5,
+    "ski_trips": 17,
+    "ski_vert_ft": 145375,
+    "ski_distance_mi": 263.7,
     "ski_touring_pct": 0,
     "ski_touring_count": 0,
-    "ski_alpine_pct": 0,
-    "ski_alpine_count": 0,
+    "ski_alpine_pct": 100,
+    "ski_alpine_count": 17,
     "ski_nordic_pct": 0,
     "ski_nordic_count": 0,
-    "water_trips": 0,
+    "water_trips": 1,
     "water_vert_ft": 0,
-    "water_distance_mi": 0.0,
+    "water_distance_mi": 2.5,
     "other_trips": null,
     "other_vert_ft": null,
     "other_distance_mi": null
@@ -21813,7 +21904,7 @@
     "region_id": "new-mexico",
     "region_name": "New Mexico",
     "region_kind": "state",
-    "activity_count": 12,
+    "activity_count": 18,
     "total_vert_ft": 24634,
     "total_distance_mi": 142.5,
     "sports": [
@@ -21822,11 +21913,11 @@
      "run"
     ],
     "featured_story_count": 1,
-    "vert_coverage": 0.92,
-    "distance_coverage": 0.92,
+    "vert_coverage": 0.61,
+    "distance_coverage": 0.61,
     "departments": {
      "bike": 9,
-     "climb": 1,
+     "climb": 7,
      "run": 2
     },
     "stats": {
@@ -21838,7 +21929,7 @@
       "distance_coverage": 1.0
      },
      "climb": {
-      "trips": 1,
+      "trips": 7,
       "vert_ft": 0,
       "distance_mi": 0,
       "vert_coverage": 0.0,
@@ -21867,7 +21958,7 @@
     "bike_trips": 9,
     "bike_vert_ft": 23099,
     "bike_distance_mi": 130.1,
-    "climb_trips": 1,
+    "climb_trips": 7,
     "climb_vert_ft": 0,
     "climb_distance_mi": 0.0,
     "hike_trips": 0,
@@ -22362,9 +22453,9 @@
     "region_id": "nevada",
     "region_name": "Nevada",
     "region_kind": "state",
-    "activity_count": 135,
-    "total_vert_ft": 121195,
-    "total_distance_mi": 832.6,
+    "activity_count": 488,
+    "total_vert_ft": 450650,
+    "total_distance_mi": 3911.8,
     "sports": [
      "bike",
      "climb",
@@ -22375,61 +22466,61 @@
      "other"
     ],
     "featured_story_count": 3,
-    "vert_coverage": 0.99,
-    "distance_coverage": 0.99,
+    "vert_coverage": 0.81,
+    "distance_coverage": 0.81,
     "departments": {
-     "bike": 57,
-     "climb": 1,
-     "hike": 16,
-     "run": 54,
-     "ski": 5,
+     "bike": 248,
+     "climb": 95,
+     "hike": 42,
+     "run": 92,
+     "ski": 9,
      "water": 1,
      "other": 1
     },
     "stats": {
      "bike": {
-      "trips": 57,
-      "vert_ft": 68104,
-      "distance_mi": 479.0,
+      "trips": 248,
+      "vert_ft": 337684,
+      "distance_mi": 3217.0,
       "vert_coverage": 1.0,
       "distance_coverage": 1.0
      },
      "climb": {
-      "trips": 1,
+      "trips": 95,
       "vert_ft": 0,
       "distance_mi": 0,
       "vert_coverage": 0.0,
       "distance_coverage": 0.0
      },
      "hike": {
-      "trips": 16,
-      "vert_ft": 13453,
-      "distance_mi": 60.5,
+      "trips": 42,
+      "vert_ft": 38896,
+      "distance_mi": 134.4,
       "vert_coverage": 1.0,
       "distance_coverage": 1.0
      },
      "run": {
-      "trips": 54,
-      "vert_ft": 34540,
-      "distance_mi": 262.0,
+      "trips": 92,
+      "vert_ft": 65003,
+      "distance_mi": 511.8,
       "vert_coverage": 1.0,
       "distance_coverage": 1.0
      },
      "ski": {
-      "trips": 5,
-      "vert_ft": 4631,
-      "distance_mi": 26.2,
+      "trips": 9,
+      "vert_ft": 8600,
+      "distance_mi": 43.8,
       "vert_coverage": 1.0,
       "distance_coverage": 1.0,
       "styles": {
-       "touring": 2,
+       "touring": 4,
        "alpine": 0,
-       "nordic": 3
+       "nordic": 5
       },
       "style_pct": {
-       "touring": 40,
+       "touring": 44,
        "alpine": 0,
-       "nordic": 60
+       "nordic": 56
       }
      },
      "water": {
@@ -22469,27 +22560,27 @@
      -116.6333,
      38.4597
     ],
-    "bike_trips": 57,
-    "bike_vert_ft": 68104,
-    "bike_distance_mi": 479.0,
-    "climb_trips": 1,
+    "bike_trips": 248,
+    "bike_vert_ft": 337684,
+    "bike_distance_mi": 3217.0,
+    "climb_trips": 95,
     "climb_vert_ft": 0,
     "climb_distance_mi": 0.0,
-    "hike_trips": 16,
-    "hike_vert_ft": 13453,
-    "hike_distance_mi": 60.5,
-    "run_trips": 54,
-    "run_vert_ft": 34540,
-    "run_distance_mi": 262.0,
-    "ski_trips": 5,
-    "ski_vert_ft": 4631,
-    "ski_distance_mi": 26.2,
-    "ski_touring_pct": 40,
-    "ski_touring_count": 2,
+    "hike_trips": 42,
+    "hike_vert_ft": 38896,
+    "hike_distance_mi": 134.4,
+    "run_trips": 92,
+    "run_vert_ft": 65003,
+    "run_distance_mi": 511.8,
+    "ski_trips": 9,
+    "ski_vert_ft": 8600,
+    "ski_distance_mi": 43.8,
+    "ski_touring_pct": 44,
+    "ski_touring_count": 4,
     "ski_alpine_pct": 0,
     "ski_alpine_count": 0,
-    "ski_nordic_pct": 60,
-    "ski_nordic_count": 3,
+    "ski_nordic_pct": 56,
+    "ski_nordic_count": 5,
     "water_trips": 1,
     "water_vert_ft": 11,
     "water_distance_mi": 1.5,
@@ -26569,41 +26660,50 @@
     "region_id": "utah",
     "region_name": "Utah",
     "region_kind": "state",
-    "activity_count": 55,
-    "total_vert_ft": 125437,
-    "total_distance_mi": 1067.9,
+    "activity_count": 199,
+    "total_vert_ft": 292788,
+    "total_distance_mi": 2893.7,
     "sports": [
      "bike",
      "hike",
-     "run"
+     "run",
+     "water"
     ],
     "featured_story_count": 2,
     "vert_coverage": 1.0,
     "distance_coverage": 1.0,
     "departments": {
-     "bike": 46,
-     "hike": 1,
-     "run": 8
+     "bike": 152,
+     "hike": 22,
+     "run": 22,
+     "water": 3
     },
     "stats": {
      "bike": {
-      "trips": 46,
-      "vert_ft": 114975,
-      "distance_mi": 1016.2,
+      "trips": 152,
+      "vert_ft": 249804,
+      "distance_mi": 2653.8,
       "vert_coverage": 1.0,
       "distance_coverage": 1.0
      },
      "hike": {
-      "trips": 1,
-      "vert_ft": 62,
-      "distance_mi": 0.3,
+      "trips": 22,
+      "vert_ft": 26492,
+      "distance_mi": 104.9,
       "vert_coverage": 1.0,
       "distance_coverage": 1.0
      },
      "run": {
-      "trips": 8,
-      "vert_ft": 10400,
-      "distance_mi": 51.4,
+      "trips": 22,
+      "vert_ft": 16319,
+      "distance_mi": 130.5,
+      "vert_coverage": 1.0,
+      "distance_coverage": 1.0
+     },
+     "water": {
+      "trips": 3,
+      "vert_ft": 173,
+      "distance_mi": 4.6,
       "vert_coverage": 1.0,
       "distance_coverage": 1.0
      }
@@ -26625,18 +26725,18 @@
      -111.544,
      39.5017
     ],
-    "bike_trips": 46,
-    "bike_vert_ft": 114975,
-    "bike_distance_mi": 1016.2,
+    "bike_trips": 152,
+    "bike_vert_ft": 249804,
+    "bike_distance_mi": 2653.8,
     "climb_trips": 0,
     "climb_vert_ft": 0,
     "climb_distance_mi": 0.0,
-    "hike_trips": 1,
-    "hike_vert_ft": 62,
-    "hike_distance_mi": 0.3,
-    "run_trips": 8,
-    "run_vert_ft": 10400,
-    "run_distance_mi": 51.4,
+    "hike_trips": 22,
+    "hike_vert_ft": 26492,
+    "hike_distance_mi": 104.9,
+    "run_trips": 22,
+    "run_vert_ft": 16319,
+    "run_distance_mi": 130.5,
     "ski_trips": 0,
     "ski_vert_ft": 0,
     "ski_distance_mi": 0.0,
@@ -26646,9 +26746,9 @@
     "ski_alpine_count": 0,
     "ski_nordic_pct": 0,
     "ski_nordic_count": 0,
-    "water_trips": 0,
-    "water_vert_ft": 0,
-    "water_distance_mi": 0.0,
+    "water_trips": 3,
+    "water_vert_ft": 173,
+    "water_distance_mi": 4.6,
     "other_trips": null,
     "other_vert_ft": null,
     "other_distance_mi": null
@@ -28450,7 +28550,7 @@
     "region_id": "washington",
     "region_name": "Washington",
     "region_kind": "state",
-    "activity_count": 15,
+    "activity_count": 37,
     "total_vert_ft": 7567,
     "total_distance_mi": 58.7,
     "sports": [
@@ -28460,11 +28560,11 @@
      "run"
     ],
     "featured_story_count": 1,
-    "vert_coverage": 1.0,
-    "distance_coverage": 1.0,
+    "vert_coverage": 0.41,
+    "distance_coverage": 0.41,
     "departments": {
      "bike": 3,
-     "climb": 3,
+     "climb": 25,
      "hike": 7,
      "run": 2
     },
@@ -28477,11 +28577,11 @@
       "distance_coverage": 1.0
      },
      "climb": {
-      "trips": 3,
+      "trips": 25,
       "vert_ft": 101,
       "distance_mi": 0.5,
-      "vert_coverage": 1.0,
-      "distance_coverage": 1.0
+      "vert_coverage": 0.12,
+      "distance_coverage": 0.12
      },
      "hike": {
       "trips": 7,
@@ -28513,7 +28613,7 @@
     "bike_trips": 3,
     "bike_vert_ft": 2129,
     "bike_distance_mi": 28.7,
-    "climb_trips": 3,
+    "climb_trips": 25,
     "climb_vert_ft": 101,
     "climb_distance_mi": 0.5,
     "hike_trips": 7,
@@ -29677,7 +29777,7 @@
     "region_id": "wyoming",
     "region_name": "Wyoming",
     "region_kind": "state",
-    "activity_count": 8,
+    "activity_count": 12,
     "total_vert_ft": 20265,
     "total_distance_mi": 149.4,
     "sports": [
@@ -29685,11 +29785,11 @@
      "climb"
     ],
     "featured_story_count": 1,
-    "vert_coverage": 0.88,
-    "distance_coverage": 0.88,
+    "vert_coverage": 0.58,
+    "distance_coverage": 0.58,
     "departments": {
      "bike": 7,
-     "climb": 1
+     "climb": 5
     },
     "stats": {
      "bike": {
@@ -29700,7 +29800,7 @@
       "distance_coverage": 1.0
      },
      "climb": {
-      "trips": 1,
+      "trips": 5,
       "vert_ft": 0,
       "distance_mi": 0,
       "vert_coverage": 0.0,
@@ -29722,7 +29822,7 @@
     "bike_trips": 7,
     "bike_vert_ft": 20265,
     "bike_distance_mi": 149.4,
-    "climb_trips": 1,
+    "climb_trips": 5,
     "climb_vert_ft": 0,
     "climb_distance_mi": 0.0,
     "hike_trips": 0,
@@ -31867,25 +31967,62 @@
     "region_id": "switzerland",
     "region_name": "Switzerland",
     "region_kind": "country",
-    "activity_count": 22,
-    "total_vert_ft": 51804,
-    "total_distance_mi": 465.9,
+    "activity_count": 323,
+    "total_vert_ft": 466326,
+    "total_distance_mi": 4321.2,
     "sports": [
-     "bike"
+     "bike",
+     "hike",
+     "run",
+     "ski"
     ],
     "featured_story_count": 1,
-    "vert_coverage": 0.95,
-    "distance_coverage": 0.95,
+    "vert_coverage": 1.0,
+    "distance_coverage": 1.0,
     "departments": {
-     "bike": 22
+     "bike": 253,
+     "hike": 19,
+     "run": 38,
+     "ski": 13
     },
     "stats": {
      "bike": {
-      "trips": 22,
-      "vert_ft": 51804,
-      "distance_mi": 465.9,
-      "vert_coverage": 0.95,
-      "distance_coverage": 0.95
+      "trips": 253,
+      "vert_ft": 376401,
+      "distance_mi": 3955.5,
+      "vert_coverage": 1.0,
+      "distance_coverage": 1.0
+     },
+     "hike": {
+      "trips": 19,
+      "vert_ft": 32870,
+      "distance_mi": 83.6,
+      "vert_coverage": 1.0,
+      "distance_coverage": 1.0
+     },
+     "run": {
+      "trips": 38,
+      "vert_ft": 45099,
+      "distance_mi": 221.7,
+      "vert_coverage": 1.0,
+      "distance_coverage": 1.0
+     },
+     "ski": {
+      "trips": 13,
+      "vert_ft": 11956,
+      "distance_mi": 60.4,
+      "vert_coverage": 1.0,
+      "distance_coverage": 1.0,
+      "styles": {
+       "touring": 7,
+       "alpine": 0,
+       "nordic": 6
+      },
+      "style_pct": {
+       "touring": 54,
+       "alpine": 0,
+       "nordic": 46
+      }
      }
     },
     "top_stories": [
@@ -31900,27 +32037,27 @@
      8.2865,
      46.8097
     ],
-    "bike_trips": 22,
-    "bike_vert_ft": 51804,
-    "bike_distance_mi": 465.9,
+    "bike_trips": 253,
+    "bike_vert_ft": 376401,
+    "bike_distance_mi": 3955.5,
     "climb_trips": 0,
     "climb_vert_ft": 0,
     "climb_distance_mi": 0.0,
-    "hike_trips": 0,
-    "hike_vert_ft": 0,
-    "hike_distance_mi": 0.0,
-    "run_trips": 0,
-    "run_vert_ft": 0,
-    "run_distance_mi": 0.0,
-    "ski_trips": 0,
-    "ski_vert_ft": 0,
-    "ski_distance_mi": 0.0,
-    "ski_touring_pct": 0,
-    "ski_touring_count": 0,
+    "hike_trips": 19,
+    "hike_vert_ft": 32870,
+    "hike_distance_mi": 83.6,
+    "run_trips": 38,
+    "run_vert_ft": 45099,
+    "run_distance_mi": 221.7,
+    "ski_trips": 13,
+    "ski_vert_ft": 11956,
+    "ski_distance_mi": 60.4,
+    "ski_touring_pct": 54,
+    "ski_touring_count": 7,
     "ski_alpine_pct": 0,
     "ski_alpine_count": 0,
-    "ski_nordic_pct": 0,
-    "ski_nordic_count": 0,
+    "ski_nordic_pct": 46,
+    "ski_nordic_count": 6,
     "water_trips": 0,
     "water_vert_ft": 0,
     "water_distance_mi": 0.0,
@@ -32566,25 +32703,62 @@
     "region_id": "italy",
     "region_name": "Italy",
     "region_kind": "country",
-    "activity_count": 1,
-    "total_vert_ft": 3586,
-    "total_distance_mi": 20.5,
+    "activity_count": 20,
+    "total_vert_ft": 24103,
+    "total_distance_mi": 244.8,
     "sports": [
-     "bike"
+     "bike",
+     "hike",
+     "run",
+     "ski"
     ],
     "featured_story_count": 0,
     "vert_coverage": 1.0,
     "distance_coverage": 1.0,
     "departments": {
-     "bike": 1
+     "bike": 12,
+     "hike": 3,
+     "run": 4,
+     "ski": 1
     },
     "stats": {
      "bike": {
-      "trips": 1,
-      "vert_ft": 3586,
-      "distance_mi": 20.5,
+      "trips": 12,
+      "vert_ft": 20557,
+      "distance_mi": 213.6,
       "vert_coverage": 1.0,
       "distance_coverage": 1.0
+     },
+     "hike": {
+      "trips": 3,
+      "vert_ft": 967,
+      "distance_mi": 5.9,
+      "vert_coverage": 1.0,
+      "distance_coverage": 1.0
+     },
+     "run": {
+      "trips": 4,
+      "vert_ft": 1670,
+      "distance_mi": 19.7,
+      "vert_coverage": 1.0,
+      "distance_coverage": 1.0
+     },
+     "ski": {
+      "trips": 1,
+      "vert_ft": 909,
+      "distance_mi": 5.6,
+      "vert_coverage": 1.0,
+      "distance_coverage": 1.0,
+      "styles": {
+       "touring": 0,
+       "alpine": 0,
+       "nordic": 1
+      },
+      "style_pct": {
+       "touring": 0,
+       "alpine": 0,
+       "nordic": 100
+      }
      }
     },
     "top_stories": [],
@@ -32593,27 +32767,27 @@
      12.6312,
      42.5582
     ],
-    "bike_trips": 1,
-    "bike_vert_ft": 3586,
-    "bike_distance_mi": 20.5,
+    "bike_trips": 12,
+    "bike_vert_ft": 20557,
+    "bike_distance_mi": 213.6,
     "climb_trips": 0,
     "climb_vert_ft": 0,
     "climb_distance_mi": 0.0,
-    "hike_trips": 0,
-    "hike_vert_ft": 0,
-    "hike_distance_mi": 0.0,
-    "run_trips": 0,
-    "run_vert_ft": 0,
-    "run_distance_mi": 0.0,
-    "ski_trips": 0,
-    "ski_vert_ft": 0,
-    "ski_distance_mi": 0.0,
+    "hike_trips": 3,
+    "hike_vert_ft": 967,
+    "hike_distance_mi": 5.9,
+    "run_trips": 4,
+    "run_vert_ft": 1670,
+    "run_distance_mi": 19.7,
+    "ski_trips": 1,
+    "ski_vert_ft": 909,
+    "ski_distance_mi": 5.6,
     "ski_touring_pct": 0,
     "ski_touring_count": 0,
     "ski_alpine_pct": 0,
     "ski_alpine_count": 0,
-    "ski_nordic_pct": 0,
-    "ski_nordic_count": 0,
+    "ski_nordic_pct": 100,
+    "ski_nordic_count": 1,
     "water_trips": 0,
     "water_vert_ft": 0,
     "water_distance_mi": 0.0,

@@ -26,6 +26,7 @@ import base64
 import binascii
 import datetime as dt
 import gzip
+import json
 import os
 import subprocess
 import sys
@@ -144,7 +145,81 @@ def git(*args: str, check: bool = True) -> subprocess.CompletedProcess:
     )
 
 
+def published_json(path: str) -> Optional[Dict[str, Any]]:
+    result = git("show", f"HEAD:{path}", check=False)
+    if result.returncode != 0:
+        return None
+    try:
+        return json.loads(result.stdout)
+    except ValueError:
+        log(f"warning: could not parse published {path}")
+        return None
+
+
+def check_publish_safety() -> None:
+    """Refuse to replace a richer published atlas with an incomplete rebuild.
+
+    A source can be missing (for example Strava credentials are not configured)
+    while the other source still succeeds. Publishing that partial rebuild would
+    silently delete regions and activities from the live map.
+    """
+    if os.environ.get("ATLAS_ALLOW_DATA_LOSS", "").strip() == "1":
+        log("warning: ATLAS_ALLOW_DATA_LOSS=1; skipping publish safety checks")
+        return
+
+    current_path = REPO_ROOT / "data" / "regions.geojson"
+    if not current_path.exists():
+        raise sync.SyncError("refusing to publish: data/regions.geojson is missing")
+    try:
+        current_regions = json.loads(current_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        raise sync.SyncError(f"refusing to publish: cannot read regions.geojson ({exc})") from exc
+
+    previous_regions = published_json("data/regions.geojson") or {}
+    previous_names = {
+        feature.get("properties", {}).get("region_id"): feature.get("properties", {}).get("region_name")
+        for feature in previous_regions.get("features", [])
+    }
+    current_ids = {
+        feature.get("properties", {}).get("region_id")
+        for feature in current_regions.get("features", [])
+    }
+    dropped = sorted(region_id for region_id in previous_names if region_id not in current_ids)
+    if dropped:
+        labels = ", ".join(str(previous_names.get(region_id) or region_id) for region_id in dropped)
+        raise sync.SyncError(
+            "refusing to publish: rebuild dropped "
+            f"{len(dropped)} published region(s): {labels}. "
+            "This usually means a source (often Strava) was not configured for this run. "
+            "Set ATLAS_ALLOW_DATA_LOSS=1 only if the removal is intentional."
+        )
+
+    previous_daily = published_json("data/insights/daily.json") or {}
+    current_daily_path = REPO_ROOT / "data" / "insights" / "daily.json"
+    if not current_daily_path.exists():
+        raise sync.SyncError("refusing to publish: data/insights/daily.json is missing")
+    try:
+        current_daily = json.loads(current_daily_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        raise sync.SyncError(f"refusing to publish: cannot read daily.json ({exc})") from exc
+
+    previous_count = int(previous_daily.get("metadata", {}).get("activities") or 0)
+    current_count = int(current_daily.get("metadata", {}).get("activities") or 0)
+    if previous_count and current_count < previous_count * 0.9:
+        raise sync.SyncError(
+            "refusing to publish: rebuild activity count fell from "
+            f"{previous_count:,} to {current_count:,} (more than 10%). "
+            "Check that every source synced successfully. "
+            "Set ATLAS_ALLOW_DATA_LOSS=1 only if the drop is intentional."
+        )
+    log(
+        f"publish safety check passed: {len(current_ids)} region(s), "
+        f"{current_count:,} activit(ies) vs {len(previous_names)} / {previous_count:,} published"
+    )
+
+
 def publish_master() -> None:
+    check_publish_safety()
     git("config", "user.name", "Atlas Sync")
     git("config", "user.email", "atlas-sync@users.noreply.github.com")
     git("add", "--", "data", "region", "images/story-thumbs")

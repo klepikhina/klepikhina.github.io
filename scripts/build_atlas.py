@@ -280,7 +280,7 @@ def ssl_context() -> ssl.SSLContext:
 # ---------------------------------------------------------------------------
 
 # Bump when parsing or normalisation changes so cached summaries are rebuilt.
-STATE_VERSION = 2
+STATE_VERSION = 3
 
 
 def empty_state() -> Dict[str, Any]:
@@ -339,6 +339,7 @@ def stable_private_record(record: Dict[str, Any]) -> Dict[str, Any]:
     result = dict(record)
     result["region_name"] = None
     result["region_id"] = None
+    result["region_ids"] = None
     result["configured_region"] = None
     for key in ("distance_mi", "elevation_ft"):
         result[key] = finite_or_none(result.get(key))
@@ -666,6 +667,39 @@ def track_stats(points: Sequence[Tuple[float, float, Optional[float], Optional[d
     }
 
 
+def track_sample_points(
+    points: Sequence[Tuple[float, float, Optional[float], Optional[dt.datetime]]],
+    max_points: int = 240,
+    precision: int = 2,
+) -> List[List[float]]:
+    """Reduce a track to a privacy-safe sample of coarse coordinates.
+
+    Only a handful of decimal places are kept so a cached summary still carries
+    enough shape to place an activity in every admin region it crosses, without
+    storing the original GPS trace. Consecutive duplicates are dropped and long
+    tracks are sampled evenly, always keeping the final point.
+    """
+    seen = set()
+    samples: List[Tuple[float, float]] = []
+    for lon, lat, *_ in points:
+        try:
+            key = (round(float(lon), precision), round(float(lat), precision))
+        except (TypeError, ValueError):
+            continue
+        if not (-180.0 <= key[0] <= 180.0 and -90.0 <= key[1] <= 90.0):
+            continue
+        if key in seen:
+            continue
+        seen.add(key)
+        samples.append(key)
+    if len(samples) > max_points:
+        step = len(samples) / float(max_points)
+        reduced = [samples[int(index * step)] for index in range(max_points)]
+        reduced[-1] = samples[-1]
+        samples = reduced
+    return [[lon, lat] for lon, lat in samples]
+
+
 def normalize_sport(value: str) -> str:
     """Map Strava activity names to the six atlas filters.
 
@@ -913,6 +947,7 @@ def load_strava_activities(
             "configured_region": None,
             "lat": points[0][1],
             "lon": points[0][0],
+            "track_points": track_sample_points(points),
             "date": date_text,
             "season_year": season_year(date_text),
             "summary": "",
@@ -1032,6 +1067,7 @@ def load_garmin_activities(
             "configured_region": None,
             "lat": points[0][1],
             "lon": points[0][0],
+            "track_points": track_sample_points(points),
             "date": date_text,
             "season_year": season_year(date_text),
             "summary": "",
@@ -1410,42 +1446,103 @@ def build_admin_polygons(
 
 
 def assign_admin_regions(records: List[Dict[str, Any]], polygons: "gpd.GeoDataFrame") -> int:
-    """Attach a Natural Earth state/province/country to every located record."""
+    """Attach every Natural Earth region an activity's track touches.
+
+    ``region_id`` stays the region of the first GPS point so per-activity pages
+    have one home, while ``region_ids`` lists every state/province/country the
+    track enters. Region aggregates and map shading use the full list.
+    """
     located = [
         record for record in records
         if record.get("lon") is not None and record.get("lat") is not None
     ]
     if not located:
         return 0
-    points = gpd.GeoDataFrame(
+    columns = ["region_id", "region_name", "region_kind", "geometry"]
+    region_names = {
+        row["region_id"]: row["region_name"] for _, row in polygons.iterrows()
+    }
+
+    # Resolve the start point exactly as before: it remains the activity's
+    # primary region and the anchor for per-activity pages.
+    primary_points = gpd.GeoDataFrame(
         {"position": range(len(located))},
         geometry=[Point(record["lon"], record["lat"]) for record in located],
         crs=DEFAULT_CRS,
     )
-    columns = ["region_id", "region_name", "region_kind", "geometry"]
-    joined = gpd.sjoin(points, polygons[columns], how="left", predicate="within")
-    joined = joined[~joined.index.duplicated(keep="first")]
-
-    assigned = 0
-    for position, row in joined.iterrows():
+    primary = gpd.sjoin(
+        primary_points, polygons[columns], how="left", predicate="within"
+    )
+    primary = primary[~primary.index.duplicated(keep="first")]
+    primary_missing = primary[primary["region_id"].isna()]
+    if len(primary_missing):
+        # A few points sit exactly on a coast or border; retry with intersection.
+        retry = gpd.sjoin(
+            primary_missing[["position", "geometry"]],
+            polygons[columns],
+            how="left",
+            predicate="intersects",
+        )
+        retry = retry[~retry.index.duplicated(keep="first")]
+        for index, row in retry.iterrows():
+            if isinstance(row.get("region_id"), str) and row["region_id"]:
+                primary.at[index, "region_id"] = row["region_id"]
+                primary.at[index, "region_name"] = row["region_name"]
+    for position, row in primary.iterrows():
         if isinstance(row.get("region_id"), str) and row["region_id"]:
             located[int(position)]["region_id"] = row["region_id"]
             located[int(position)]["region_name"] = row["region_name"]
+
+    # Then join every sampled track point so regions crossed mid-activity are
+    # included too. Single-point records (blog posts, ticks) fall back to their
+    # primary coordinate.
+    rows: List[Tuple[int, float, float]] = []
+    for position, record in enumerate(located):
+        samples = record.get("track_points") or []
+        if not samples:
+            samples = [[record["lon"], record["lat"]]]
+        for lon, lat in samples:
+            rows.append((position, float(lon), float(lat)))
+    points = gpd.GeoDataFrame(
+        {"position": [row[0] for row in rows]},
+        geometry=[Point(row[1], row[2]) for row in rows],
+        crs=DEFAULT_CRS,
+    )
+    joined = gpd.sjoin(
+        points,
+        polygons[["region_id", "region_name", "geometry"]],
+        how="left",
+        predicate="within",
+    )
+    joined = joined[~joined.index.duplicated(keep="first")]
+
+    touched: Dict[int, List[str]] = {}
+    for position, row in joined.iterrows():
+        region_id = row.get("region_id")
+        if isinstance(region_id, str) and region_id:
+            ids = touched.setdefault(int(position), [])
+            if region_id not in ids:
+                ids.append(region_id)
+
+    assigned = 0
+    for position, record in enumerate(located):
+        ids = touched.get(position, [])
+        primary_id = record.get("region_id")
+        if isinstance(primary_id, str) and primary_id:
+            ids = [primary_id] + [region_id for region_id in ids if region_id != primary_id]
+        if ids:
+            record["region_ids"] = ids
+            record["region_id"] = ids[0]
+            record["region_name"] = region_names.get(ids[0], record.get("region_name"))
             assigned += 1
 
-    # A few points sit exactly on a coast or border; retry with intersection.
-    missing = joined[joined["region_id"].isna()]
-    if len(missing):
-        retry = gpd.sjoin(
-            missing[["position", "geometry"]], polygons[columns], how="left", predicate="intersects"
-        )
-        retry = retry[~retry.index.duplicated(keep="first")]
-        for position, row in retry.iterrows():
-            if isinstance(row.get("region_id"), str) and row["region_id"]:
-                located[int(position)]["region_id"] = row["region_id"]
-                located[int(position)]["region_name"] = row["region_name"]
-                assigned += 1
-    log(f"admin regions: {assigned:,} of {len(located):,} located activities assigned")
+    used = set()
+    for record in located:
+        used.update(record.get("region_ids") or [])
+    log(
+        f"admin regions: {assigned:,} of {len(located):,} located activities assigned "
+        f"across {len(used):,} regions"
+    )
     return assigned
 
 
@@ -1841,7 +1938,10 @@ def aggregate_regions(
     rows = []
     for index, region in regions.iterrows():
         region_id = region["region_id"]
-        members = [record for record in records if record.get("region_id") == region_id]
+        members = [
+            record for record in records
+            if region_id in (record.get("region_ids") or [record.get("region_id")])
+        ]
         stories = [feature for feature in featured if feature["properties"].get("region_id") == region_id]
         elevations = finite_values(members, "elevation_ft")
         distances = finite_values(members, "distance_mi")
@@ -1943,26 +2043,43 @@ def build_density_grid(
         lon, lat = record.get("lon"), record.get("lat")
         if lon is None or lat is None:
             continue
-        key = (math.floor(float(lon) / cell), math.floor(float(lat) / cell))
-        bucket = buckets.setdefault(key, Counter())
-        bucket["count"] += 1
-        sport = record.get("activity") or "other"
-        bucket[sport + "_count"] += 1
-        for total_key, source_key in (("vert_ft", "elevation_ft"), ("distance_mi", "distance_mi")):
-            value = record.get(source_key)
-            if value is None or isinstance(value, bool):
-                continue
+        primary_key = (math.floor(float(lon) / cell), math.floor(float(lat) / cell))
+        # Mark every coarse cell the activity passes through, not just the
+        # start cell. Cells are de-duplicated per activity so a long track does
+        # not inflate one cell just because it contains many GPS points.
+        keys = [primary_key]
+        for sample in record.get("track_points") or []:
             try:
-                number = float(value)
-            except (TypeError, ValueError):
+                sample_lon, sample_lat = float(sample[0]), float(sample[1])
+            except (IndexError, TypeError, ValueError):
                 continue
-            if math.isfinite(number):
-                bucket[sport + "_" + total_key] += number
-                bucket[total_key] += number
-        if sport == "ski":
-            bucket["ski_" + str(record.get("ski_style") or "alpine") + "_count"] += 1
-        if record.get("source") == "blog":
-            public_cells.add(key)
+            key = (math.floor(sample_lon / cell), math.floor(sample_lat / cell))
+            if key not in keys:
+                keys.append(key)
+
+        sport = record.get("activity") or "other"
+        for index, key in enumerate(keys):
+            bucket = buckets.setdefault(key, Counter())
+            bucket["count"] += 1
+            bucket[sport + "_count"] += 1
+            if sport == "ski":
+                bucket["ski_" + str(record.get("ski_style") or "alpine") + "_count"] += 1
+            # Distance and gain belong to the activity, so add them once at the
+            # start cell rather than to every cell the track crosses.
+            if index == 0:
+                for total_key, source_key in (("vert_ft", "elevation_ft"), ("distance_mi", "distance_mi")):
+                    value = record.get(source_key)
+                    if value is None or isinstance(value, bool):
+                        continue
+                    try:
+                        number = float(value)
+                    except (TypeError, ValueError):
+                        continue
+                    if math.isfinite(number):
+                        bucket[sport + "_" + total_key] += number
+                        bucket[total_key] += number
+            if record.get("source") == "blog":
+                public_cells.add(key)
 
     features = []
     for key, bucket in buckets.items():
@@ -2002,7 +2119,11 @@ def build_density_grid(
         "cell_deg": cell,
         "min_count": min_count,
         "cells": len(features),
-        "activities": sum(bucket["count"] for bucket in buckets.values()),
+        "activities": sum(
+            1
+            for record in records
+            if record.get("lon") is not None and record.get("lat") is not None
+        ),
     }
 
 
@@ -3440,11 +3561,11 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         polygons = build_admin_polygons(admin1, countries)
         assign_admin_regions(posts, polygons)
         assign_admin_regions(private_records, polygons)
-        used_ids = {
-            record["region_id"]
-            for record in posts + private_records
-            if record.get("region_id")
-        }
+        used_ids = set()
+        for record in posts + private_records:
+            if record.get("region_id"):
+                used_ids.add(record["region_id"])
+            used_ids.update(record.get("region_ids") or [])
         regions = polygons[polygons["region_id"].isin(used_ids)].copy().reset_index(drop=True)
         log(
             f"admin regions: {len(regions)} states/provinces/countries "
@@ -3561,7 +3682,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         "crs": "EPSG:4326",
         "privacy": (
             "Aggregate statistics only. No raw GPS tracks, timestamps, or activity files are "
-            "stored here. total_vert_ft and total_distance_mi sum only activities where that value "
+            "stored here. An activity is counted in every region its track enters. "
+            "total_vert_ft and total_distance_mi sum only activities where that value "
             "was known; see vert_coverage and distance_coverage."
         ),
     }
@@ -3580,7 +3702,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         "generated_at": generated_at,
         "cell_deg": density_info["cell_deg"],
         "privacy": (
-            "Anonymised density only. Activity locations are coarsened into "
+            "Anonymised density only. Activity tracks are coarsened into "
             f"{density_info['cell_deg']:g}-degree grid cells and reduced to counts; "
             "no individual coordinates, timestamps, or tracks are stored. Cells with "
             f"fewer than {density_info['min_count']} private activities are suppressed."
