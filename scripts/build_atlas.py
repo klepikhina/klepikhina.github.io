@@ -1514,14 +1514,15 @@ def assign_admin_regions(records: List[Dict[str, Any]], polygons: "gpd.GeoDataFr
         how="left",
         predicate="within",
     )
-    joined = joined[~joined.index.duplicated(keep="first")]
 
     touched: Dict[int, List[str]] = {}
-    for position, row in joined.iterrows():
-        region_id = row.get("region_id")
-        if isinstance(region_id, str) and region_id:
-            ids = touched.setdefault(int(position), [])
-            if region_id not in ids:
+    # ``joined`` is indexed by point row, not by activity. Group on the
+    # ``position`` column so every sample point contributes to the activity it
+    # belongs to. Keeping all rows also preserves overlaps at borders.
+    for position, group in joined.groupby("position", sort=False):
+        ids = touched.setdefault(int(position), [])
+        for region_id in group["region_id"]:
+            if isinstance(region_id, str) and region_id and region_id not in ids:
                 ids.append(region_id)
 
     assigned = 0

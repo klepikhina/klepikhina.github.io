@@ -2,7 +2,7 @@
  "type": "FeatureCollection",
  "metadata": {
   "generated_by": "scripts/build_atlas.py",
-  "generated_at": "2026-12-07T00:59:04Z",
+  "generated_at": "2026-12-07T01:28:16Z",
   "cell_deg": 0.5,
   "privacy": "Anonymised density only. Activity tracks are coarsened into 0.5-degree grid cells and reduced to counts; no individual coordinates, timestamps, or tracks are stored. Cells with fewer than 2 private activities are suppressed."
  },
@@ -1207,14 +1207,14 @@
    },
    "properties": {
     "cell_id": "-247:99",
-    "count": 33,
+    "count": 31,
     "cell_deg": 0.5,
     "vert_ft": 13415.0,
     "distance_mi": 70.6,
     "bike_count": 6,
     "bike_vert_ft": 7518.0,
     "bike_distance_mi": 56.9,
-    "climb_count": 19,
+    "climb_count": 17,
     "climb_vert_ft": 0,
     "climb_distance_mi": 0,
     "hike_count": 5,
